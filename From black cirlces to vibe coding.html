@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From Black Circles to App Store</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4f1eb;
+      --ink: #1a1a1a;
+      --red: #c41e1e;
+      --faded: #999;
+      --highlight: #ffe14d;
+      --pixel-font: 'Silkscreen', cursive;
+      --type-font: 'IBM Plex Mono', monospace;
+      --elite-font: 'Special Elite', cursive;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--type-font);
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(0, 0, 0, 0.03) 27px, rgba(0, 0, 0, 0.03) 28px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      left: 72px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(196, 30, 30, 0.2);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    @media (max-width: 768px) {
+      body::after {
+        left: 28px;
+      }
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: var(--red);
+      z-index: 1000;
+      transition: width 0.4s ease;
+    }
+
+    .nav {
+      position: fixed;
+      bottom: 24px;
+      right: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 100;
+    }
+
+    .nav button {
+      background: none;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font-family: var(--type-font);
+      font-size: 11px;
+      cursor: pointer;
+      padding: 6px 14px;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .nav button:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .nav .counter {
+      font-family: var(--type-font);
+      font-size: 11px;
+      color: var(--faded);
+      min-width: 50px;
+      text-align: center;
+    }
+
+    .page-num {
+      position: absolute;
+      bottom: 32px;
+      left: 76px;
+      font-family: var(--type-font);
+      font-size: 11px;
+      color: var(--faded);
+    }
+
+    .slides-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 80px 80px 80px 96px;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .slide-inner {
+      max-width: 780px;
+      width: 100%;
+    }
+
+    @media (max-width: 768px) {
+      .slide {
+        padding: 60px 32px 60px 44px;
+      }
+    }
+
+    h1 {
+      font-family: var(--type-font);
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-family: var(--type-font);
+      font-size: clamp(22px, 3vw, 36px);
+      font-weight: 700;
+      line-height: 1.25;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      font-family: var(--type-font);
+      font-size: 14px;
+      line-height: 2;
+      color: var(--ink);
+    }
+
+    .chapter-num {
+      font-family: var(--type-font);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--faded);
+      margin-bottom: 8px;
+    }
+
+    .pixel {
+      font-family: var(--pixel-font) !important;
+    }
+
+    .pixel-sm {
+      font-family: var(--pixel-font);
+      font-size: 10px;
+    }
+
+    .pixel-lg {
+      font-family: var(--pixel-font);
+      font-size: clamp(18px, 2.5vw, 28px);
+    }
+
+    .pixel-xl {
+      font-family: var(--pixel-font);
+      font-size: clamp(24px, 4vw, 48px);
+    }
+
+    .strikethrough {
+      text-decoration: line-through;
+      color: var(--faded);
+    }
+
+    .correction {
+      color: var(--red);
+      font-family: var(--pixel-font);
+      font-size: 12px;
+      position: relative;
+      top: -2px;
+    }
+
+    .highlight {
+      background: var(--highlight);
+      padding: 1px 3px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid rgba(0, 0, 0, 0.15);
+      margin: 28px 0;
+    }
+
+    .quote-block {
+      padding: 16px 0 16px 24px;
+      border-left: 3px solid var(--ink);
+      margin: 24px 0;
+    }
+
+    .quote-block p {
+      font-family: var(--elite-font);
+      font-size: 18px;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .quote-block .attr {
+      font-family: var(--type-font);
+      font-size: 11px;
+      color: var(--faded);
+      margin-top: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .pixel-quote {
+      border-radius: 1.5rem;
+      border: 1px solid rgba(0, 0, 0, 0.21);
+      background: rgba(255, 255, 255, 0.00);
+      box-shadow: 3px -1px 2px 0 #FFF inset, -1px -3px 3px -2px rgba(0, 0, 0, 0.41) inset, 2px 1px 5px -5px rgba(0, 0, 0, 0.84) inset, 0 0 8px 6px rgba(255, 255, 255, 0.65) inset, 0 -10px 16px -4px rgba(0, 0, 0, 0.25) inset, 0 3px 6px 1px rgba(0, 0, 0, 0.42) inset, 0 21px 10px 0 rgba(255, 255, 255, 0.75) inset, 0 40px 42px -10px rgba(0, 0, 0, 0.15) inset, 0 32px 9px 0 rgba(0, 0, 0, 0.00), 0 20px 8px 0 rgba(0, 0, 0, 0.01), 0 11px 7px 0 rgba(0, 0, 0, 0.05), 0 5px 5px 0 rgba(0, 0, 0, 0.09), 0 1px 3px 0 rgba(0, 0, 0, 0.10);
+      backdrop-filter: blur(2.5px);
+      color: var(--ink);
+      padding: 20px 24px;
+      margin: 24px 0;
+      font-family: var(--pixel-font);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .card-formal {
+      border: 1px solid var(--ink);
+      padding: 20px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .card-formal .card-label {
+      position: absolute;
+      top: -9px;
+      left: 12px;
+      background: var(--paper);
+      padding: 0 6px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--faded);
+    }
+
+    .card-formal h4 {
+      font-family: var(--type-font);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .card-formal p {
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .card-pixel {
+      border-radius: 1.5rem;
+      border: 1px solid rgba(0, 0, 0, 0.21);
+      background: rgba(255, 255, 255, 0.00);
+      box-shadow: 3px -1px 2px 0 #FFF inset, -1px -3px 3px -2px rgba(0, 0, 0, 0.41) inset, 2px 1px 5px -5px rgba(0, 0, 0, 0.84) inset, 0 0 8px 6px rgba(255, 255, 255, 0.65) inset, 0 -10px 16px -4px rgba(0, 0, 0, 0.25) inset, 0 3px 6px 1px rgba(0, 0, 0, 0.42) inset, 0 21px 10px 0 rgba(255, 255, 255, 0.75) inset, 0 40px 42px -10px rgba(0, 0, 0, 0.15) inset, 0 32px 9px 0 rgba(0, 0, 0, 0.00), 0 20px 8px 0 rgba(0, 0, 0, 0.01), 0 11px 7px 0 rgba(0, 0, 0, 0.05), 0 5px 5px 0 rgba(0, 0, 0, 0.09), 0 1px 3px 0 rgba(0, 0, 0, 0.10);
+      backdrop-filter: blur(2.5px);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      color: var(--ink);
+      transform: rotate(-0.5deg);
+    }
+
+    .card-pixel h4 {
+      font-family: var(--pixel-font);
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .card-pixel p {
+      font-family: var(--pixel-font);
+      font-size: 10px;
+      line-height: 1.5;
+      color: rgba(26, 26, 26, 0.6);
+    }
+
+    .workflow-typed {
+      margin: 20px 0;
+      font-family: var(--type-font);
+      font-size: 13px;
+      line-height: 2.2;
+    }
+
+    .workflow-typed .step-num {
+      color: var(--faded);
+      margin-right: 8px;
+    }
+
+    .workflow-typed .arrow {
+      color: var(--red);
+      margin: 0 4px;
+    }
+
+    .timeline-typed {
+      margin: 20px 0;
+      padding-left: 20px;
+      border-left: 2px solid var(--ink);
+    }
+
+    .timeline-typed .entry {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .timeline-typed .entry::before {
+      content: '\25A0';
+      position: absolute;
+      left: -26px;
+      font-size: 10px;
+      top: 2px;
+    }
+
+    .timeline-typed .entry-label {
+      font-family: var(--type-font);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 2px;
+    }
+
+    .timeline-typed .entry p {
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .tag-formal {
+      display: inline-block;
+      border: 1px solid var(--ink);
+      padding: 4px 12px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin: 3px 4px 3px 0;
+    }
+
+    .tag-pixel {
+      display: inline-block;
+      border-radius: 1rem;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      background: rgba(255, 255, 255, 0.00);
+      box-shadow: 2px -1px 1px 0 #FFF inset, -1px -2px 2px -1px rgba(0, 0, 0, 0.3) inset, 0 0 4px 3px rgba(255, 255, 255, 0.5) inset, 0 -5px 8px -2px rgba(0, 0, 0, 0.15) inset, 0 2px 3px 0 rgba(0, 0, 0, 0.3) inset, 0 10px 5px 0 rgba(255, 255, 255, 0.6) inset, 0 8px 4px 0 rgba(0, 0, 0, 0.01), 0 3px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(1.5px);
+      color: var(--ink);
+      padding: 4px 12px;
+      font-family: var(--pixel-font);
+      font-size: 10px;
+      margin: 3px 4px 3px 0;
+    }
+
+    .disaster-zone {
+      border: 2px solid var(--red);
+      padding: 24px;
+      margin: 24px 0;
+      position: relative;
+    }
+
+    .disaster-zone::before {
+      content: 'WARNING';
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      background: var(--paper);
+      padding: 0 8px;
+      font-family: var(--pixel-font);
+      font-size: 10px;
+      color: var(--red);
+      letter-spacing: 0.15em;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+
+      .two-col,
+      .three-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slide.active .a1 {
+      animation: typeIn 0.4s 0.05s both;
+    }
+
+    .slide.active .a2 {
+      animation: typeIn 0.4s 0.15s both;
+    }
+
+    .slide.active .a3 {
+      animation: typeIn 0.4s 0.3s both;
+    }
+
+    .slide.active .a4 {
+      animation: typeIn 0.4s 0.45s both;
+    }
+
+    .slide.active .a5 {
+      animation: typeIn 0.4s 0.6s both;
+    }
+
+    @keyframes typeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .blink {
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .pop-line {
+      display: inline;
+      font-size: 1.4em;
+      background: var(--highlight);
+      padding: 2px 8px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transform: rotate(-0.5deg);
+    }
+
+    .slide.active .pop-line {
+      animation: popIn 0.6s 1.2s both cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-2deg);
+      }
+      60% {
+        transform: scale(1.08) rotate(0.5deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(-0.5deg);
+      }
+    }
+
+    .title-block {
+      margin-top: 20vh;
+    }
+
+    .title-block h1 {
+      font-size: clamp(32px, 5vw, 60px);
+      line-height: 1.15;
+    }
+
+    .aqua-glass {
+      border-radius: 1.5rem;
+      border: 1px solid rgba(0, 0, 0, 0.21);
+      background: rgba(255, 255, 255, 0.00);
+      box-shadow: 3px -1px 2px 0 #FFF inset, -1px -3px 3px -2px rgba(0, 0, 0, 0.41) inset, 2px 1px 5px -5px rgba(0, 0, 0, 0.84) inset, 0 0 8px 6px rgba(255, 255, 255, 0.65) inset, 0 -10px 16px -4px rgba(0, 0, 0, 0.25) inset, 0 3px 6px 1px rgba(0, 0, 0, 0.42) inset, 0 21px 10px 0 rgba(255, 255, 255, 0.75) inset, 0 40px 42px -10px rgba(0, 0, 0, 0.15) inset, 0 32px 9px 0 rgba(0, 0, 0, 0.00), 0 20px 8px 0 rgba(0, 0, 0, 0.01), 0 11px 7px 0 rgba(0, 0, 0, 0.05), 0 5px 5px 0 rgba(0, 0, 0, 0.09), 0 1px 3px 0 rgba(0, 0, 0, 0.10);
+      backdrop-filter: blur(2.5px);
+    }
+
+    .video-card {
+      width: 180px;
+      padding: 0;
+    }
+
+    .video-card video {
+      width: 100%;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-radius: 4px;
+      display: block;
+    }
+
+    .video-card .video-label {
+      font-family: var(--pixel-font);
+      font-size: 10px;
+      color: var(--faded);
+      margin-top: 6px;
+    }
+
+    .slide-media-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(260px, 360px);
+      gap: 24px;
+      align-items: start;
+      margin-top: 28px;
+    }
+
+    .slide-media-layout .media-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: flex-end;
+      align-content: flex-start;
+    }
+
+    .slide-media-layout .media-right.single {
+      justify-content: flex-start;
+    }
+
+    @media (max-width: 1024px) {
+      .slide-media-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .slide-media-layout .media-right,
+      .slide-media-layout .media-right.single {
+        justify-content: flex-start;
+      }
+    }
+
+
+    .slide-media-layout.half-media {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .slide-media-layout.half-media .media-right {
+      justify-content: flex-start;
+    }
+
+    .slide-media-layout.half-media .media-right.triple {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: stretch;
+    }
+
+    .slide-media-layout.half-media .media-right.triple .video-card {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+    }
+
+    .slide-media-layout.half-media .media-right.triple .video-card video {
+      height: auto;
+      max-height: 60vh;
+      object-fit: contain;
+    }
+
+    .slide-media-layout .media-right.single .video-card {
+      width: min(420px, 100%);
+    }
+
+    .slide-media-layout .media-right.single .video-card video {
+      height: auto;
+      max-height: 60vh;
+      object-fit: contain;
+    }
+
+    @media (max-width: 1024px) {
+      .slide-media-layout.half-media .media-right.triple .video-card video,
+      .slide-media-layout .media-right.single .video-card video {
+        height: auto;
+        min-height: 0;
+      }
+    }
+
+    .key-hint {
+      position: fixed;
+      bottom: 28px;
+      left: 96px;
+      font-family: var(--type-font);
+      font-size: 10px;
+      color: var(--faded);
+      letter-spacing: 0.05em;
+      z-index: 50;
+    }
+
+    .slide-inner.wide {
+      max-width: 100%;
+    }
+
+    .img-card {
+      width: 180px;
+      padding: 0;
+    }
+
+    .img-card img {
+      width: 100%;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-radius: 4px;
+      display: block;
+    }
+
+    .img-card .img-label {
+      font-family: var(--pixel-font);
+      font-size: 10px;
+      color: var(--faded);
+      margin-top: 6px;
+    }
+
+    .slide-media-layout.half-media .media-right.triple .img-card {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+    }
+
+    .slide-media-layout.half-media .media-right.triple .img-card img {
+      height: auto;
+      max-height: 60vh;
+      object-fit: contain;
+    }
+
+    @media (max-width: 1024px) {
+      .slide-media-layout.half-media .media-right.triple .img-card img {
+        height: auto;
+        min-height: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="slides-container">
+
+    <div class="slide active" data-slide="0">
+      <div class="slide-inner">
+        <div class="title-block">
+          <div class="a1 chapter-num">Document No. 001 &mdash; Personal Record</div>
+          <h1 class="a2" style="margin-top:12px;">From Black Circles<br>to the App Store</h1>
+          <hr class="a3">
+          <p class="a3" style="max-width:480px;">A <span class="strikethrough">professional</span> <span
+              class="correction">personal</span> account of rediscovering play through conceptual art, creative
+            stagnation, and AI.</p>
+          <div class="a4 pixel-quote" style="margin-top:32px; max-width:400px;">the inner child never left.<br>it was
+            just waiting.<span class="blink">_</span></div>
+        </div>
+        <div class="page-num">p. 1</div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="1">
+      <div class="slide-inner">
+        <div class="a1 chapter-num">Chapter 01</div>
+        <h2 class="a2">Aggressive Black Circles</h2>
+        <hr class="a2">
+        <div class="two-col a3" style="margin-top:20px;">
+          <div>
+            <p>It started in kindergarten. Drawing aggressive black circles. Hitting the paper. The teachers were
+              scared. The parents were scared.</p>
+            <p style="margin-top:14px;">But something was happening&mdash;an <span class="highlight">unfiltered, raw
+                instinct</span> to make things.</p>
+            <p style="margin-top:14px;">That instinct never stopped. Through school, through art high school, all the
+              way to the Faculty of Arts.</p>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;">
+            <div style="width:140px;height:140px;border-radius:50%;background:var(--ink);"></div>
+          </div>
+        </div>
+        <div class="page-num">p. 2</div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="2">
+      <div class="slide-inner">
+        <div class="a1 chapter-num">Chapter 02</div>
+        <h2 class="a2">The Idea Is Everything</h2>
+        <hr class="a2">
+        <p class="a3" style="margin-top:16px;">Faculty of Arts. The turning point. Introduced to conceptual
+          art&mdash;where the <span class="highlight">idea</span> became more important than the object.</p>
+        <div class="a4">
+          <div class="quote-block">
+            <p>"The idea becomes a machine that makes the art."</p>
+            <div class="attr">&mdash; Sol LeWitt</div>
+          </div>
+          <div class="quote-block">
+            <p>"Art is not about the object. It's about the proposition."</p>
+            <div class="attr">&mdash; Joseph Kosuth</div>
+          </div>
+          <div class="quote-block">
+            <p>"The artist may construct the piece. The artist may have the piece fabricated. The piece need not be
+              built."</p>
+            <div class="attr">&mdash; Lawrence Weiner</div>
+          </div>
+        </div>
+        <div class="a5" style="margin-top:16px;">
+          <span class="tag-formal">Wittgenstein</span><span class="tag-formal">Baudrillard</span><span
+            class="tag-formal">Kosuth</span><span class="tag-formal">Weiner</span>
+        </div>
+        <div class="page-num">p. 3</div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="3">
+      <div class="slide-inner">
+        <div class="a1 chapter-num">Chapter 03</div>
+        <h2 class="a2">From Art to Web.<br><span class="strikethrough">Then the Growth.</span> <span
+            class="correction">Then the stagnation.</span></h2>
+        <hr class="a2">
+        <div class="two-col a3" style="margin-top:20px;">
+          <div>
+            <p>Web design was the next canvas. The same creative energy. The same experimental spirit. Approaching every
+              pixel as art.</p>
+            <p style="margin-top:14px;">But then came the <span class="strikethrough">structure</span> <span
+                class="correction">corporate gravity</span>. Rigid systems. Business requirements. Design tokens
+              replacing actual design thinking.</p>
+          </div>
+          <div>
+            <div class="pixel-quote">ideas kept rising.<br>but there was never<br>room to build any<br>of them.</div>
+            <p style="margin-top:14px; font-size:13px;">The gap between <em>wanting to create</em> and <em>actually
+                creating</em> became a canyon.</p>
+          </div>
+        </div>
+        <div class="page-num">p. 4</div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="4">
+      <div class="slide-inner">
+        <div class="a1 chapter-num">Chapter 04</div>
+        <h2 class="a2">The Spark</h2>
+        <hr class="a2">
+        <p class="a3" style="margin-top:16px; max-width:520px;">Then came the era of AI. And with it, <span
+            class="highlight">Ryo Lu</span>&mdash;who sparked that inner child again. Suddenly it wasn't about systems
+          or business. It was about just creating.</p>
+        <div class="a4" style="margin-top:40px;">
+          <div class="pixel-xl" style="color: var(--ink); line-height:1.3;">First steps into<br>agentic
+            design<br>engineering<span class="blink">_</span></div>
+        </div>
+        <div class="page-num">p. 5</div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="5">
+      <div class="slide-inner">
+        <div class="a1 chapter-num">Chapter 05</div>
+        <h2 class="a2"><span class="strikethrough">Patience and Methodical Planning</span></h2>
+        <div class="a2 pixel-lg" style="margin-top:4px;">Huge expectations. No patience. All the ideas.</div>
+        <hr class="a2">
+        <div class="three-col a3" style="margin-top:20px;">
+          <div class="card-formal"><span class="card-label">Concept</span>
+            <h4>The Zones</h4>
+            <p>Visualize time zones on a 3D globe. Add contacts, see where everyone is.</p>
+          </div>
+          <div class="card-formal"><span class="card-label">Concept</span>
+            <h4>The Pacer</h4>
+            <p>Connect runners who want to pace with runners who need a pacer.</p>
+          </div>
+          <div class="card-formal"><span class="card-label">Concept</span>
+            <h4>The Spot</h4>
+            <p>Parking app. Just tells you the current situation. No fluff.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:24px;" class="a4">
+          <div class="card-pixel" style="max-width:420px; transform:rotate(-0.3deg);">
+            <h4>>>> USELESS NOTES</h4>
+            <p>the one that shipped. the one that taught everything.</p>
+            <p style="margin-top:6px; color:var(--red); font-weight:700;">[ PUBLISHED ON APP STORE ]</p>
+          </div>
+          <div class="card-pixel" style="max-width:420px; transform:rotate(0.4deg);">
+            <h4>>>> THE RECEIPT</h4>
+            <p>the one that stayed local. built for myself, used by myself.</p>
+            <p style="margin-top:6px; color:var(--faded); font-weight:700;">[ LOCAL ONLY ]</p>
+          </div>
+        </div>
+        <div class="page-num">p. 6</div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="6">
+      <div class="slide-inner wide">
+        <div class="a1 chapter-num">The Receipt</div>
+        <h2 class="a2">The App That <span class="strikethrough">Nobody Asked For</span> <span class="correction">I needed</span></h2>
+        <hr class="a2">
+        <div class="a3 slide-media-layout half-media">
+          <div class="media-left">
+            <p style="max-width:540px;">Built to solve a personal pain&mdash;tracking expenses. No App Store ambitions. No audience. Just a tool <span class="highlight">for myself</span>.</p>
+            <p style="margin-top:14px; max-width:540px;">Currently about 50% complete, but already doing what I need it to do. The rest will come when it comes.</p>
+            <div style="margin-top:24px;">
+              <span class="tag-formal">Expense Tracking</span><span class="tag-pixel">Work in Progress</span><span class="tag-formal">SwiftUI</span><span class="tag-pixel">Local Only</span>
+            </div>
+            <div class="aqua-glass" style="max-width:540px; padding:24px; margin-top:24px;">
+              <span style="font-family:var(--pixel-font); font-size:14px; color:var(--ink); line-height:1.6;">not every app needs<br>to ship. some just need<br>to work for you.<span class="blink">_</span></span>
+            </div>
+          </div>
+          <div class="media-right triple">
+            <div class="img-card">
+              <img src="The%20receipt/home.PNG" alt="Home screen">
+              <div class="img-label">Home</div>
+            </div>
+            <div class="img-card">
+              <img src="The%20receipt/details.PNG" alt="Details screen">
+              <div class="img-label">Details</div>
+            </div>
+            <div class="img-card">
+              <img src="The%20receipt/dashboard.PNG" alt="Dashboard screen">
+              <div class="img-label">Dashboard</div>
+            </div>
+          </div>
+        </div>
+        <div class="page-num">p. 7</div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="7">
+      <div class="slide-inner wide">
+        <div class="a1 chapter-num">Useless Notes</div>
+        <h2 class="a2">The App That Was <span class="strikethrough">Useful</span> Never Meant to Be Useful</h2>
+        <hr class="a2">
+        <div class="a3 slide-media-layout half-media" style="margin-top:0;">
+          <div class="media-left">
+            <p style="max-width:540px;">An app born purely from the need to learn, experiment,
+              and play. Not to solve anyone's problem&mdash;except my own desire to build.</p>
+            <div style="margin-top:24px;">
+              <span class="tag-formal">Canvas-style UI</span><span class="tag-pixel">Liquid Glass</span><span
+                class="tag-formal">Xcode Freedom</span><span class="tag-pixel">No Token Limits</span><span
+                class="tag-formal">SwiftUI</span>
+            </div>
+            <div class="aqua-glass" style="max-width:540px; padding:24px; margin-top:24px;">
+              <span style="font-family:var(--pixel-font); font-size:14px; color:var(--ink); line-height:1.6;">i chose
+                ios because xcode<br>gave me room to build<br>whatever i wanted.<span class="blink">_</span></span>
+            </div>
+          </div>
+          <div class="media-right triple">
+            <div class="video-card">
+              <video src="Useless%20notes/Da%20bomb.MP4" muted playsinline loop autoplay preload="metadata"></video>
+              <div class="video-label">Da Bomb</div>
+            </div>
+            <div class="video-card">
+              <video src="Useless%20notes/Onboarding.mp4" muted playsinline loop autoplay preload="metadata"></video>
+              <div class="video-label">Onboarding</div>
+            </div>
+            <div class="video-card">
+              <video src="Useless%20notes/Sharing.mp4" muted playsinline loop autoplay preload="metadata"></video>
+              <div class="video-label">Sharing</div>
+            </div>
+          </div>
+        </div>
+        <div class="page-num">p. 8</div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="8">
+      <div class="slide-inner wide">
+        <div class="a1 chapter-num">Useless Notes &mdash; Workflow</div>
+        <h2 class="a2">The Burning Card Animation</h2>
+        <hr class="a2">
+        <div class="a3 slide-media-layout half-media" style="margin-top:0;">
+          <div class="media-left">
+            <p>The animation workflow became a creative pipeline&mdash;a constant loop
+              between design tools and code.</p>
+            <div class="a4 workflow-typed" style="margin-top:20px;">
+              <div><span class="step-num">01.</span> Design in <strong>Figma Make</strong></div>
+              <div style="padding-left:28px;color:var(--faded);">&darr;</div>
+              <div><span class="step-num">02.</span> Copy Swift code from <strong>Chat</strong></div>
+              <div style="padding-left:28px;color:var(--faded);">&darr;</div>
+              <div><span class="step-num">03.</span> Delegate to <strong>Xcode</strong> <span class="pixel-sm"
+                  style="color:var(--red);">&larr; "don't reuse, accommodate"</span></div>
+              <div style="padding-left:28px;color:var(--faded);">&darr;</div>
+              <div><span class="step-num">04.</span> <span class="highlight">Iterate</span> &rarr; Commit on success</div>
+              <div style="padding-left:28px;color:var(--faded);">&circlearrowleft; repeat</div>
+            </div>
+            <div class="a5 quote-block" style="margin-top:24px;">
+              <p>"Don't fully reuse the code&mdash;accommodate it to our current codebase."</p>
+              <div class="attr">&mdash; The main prompt, every single time</div>
+            </div>
+          </div>
+          <div class="media-right single a5">
+            <div class="video-card">
+              <video src="Useless%20notes/card%20burn.MP4" muted playsinline loop autoplay preload="metadata"></video>
+              <div class="video-label">Card Burn</div>
+            </div>
+          </div>
+        </div>
+        <div class="page-num">p. 9</div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="9">
+      <div class="slide-inner">
+        <div class="a1 chapter-num">Useless Notes &mdash; The Disaster</div>
+        <h2 class="a2">The Accidental Revert</h2>
+        <hr class="a2">
+        <div class="a3" style="margin-top:24px;">
+          <div class="disaster-zone" style="margin-top:0;">
+            <p style="font-weight:700;">INCIDENT REPORT: Accidentally reverted to an older commit.</p>
+            <p style="margin-top:10px;">Lost all progress up to that date. Every feature. Every animation. Every
+              carefully crafted interaction. Gone.</p>
+            <div class="pixel-quote" style="margin-top:16px; border:2px solid var(--red);">"i shat my pants and
+              started to cry."</div>
+          </div>
+          <p class="a4" style="margin-top:20px;">This is the moment where the relationship with version control became
+            <span class="highlight">personal</span>. Commit often. Commit meaningfully. Never trust a revert.</p>
+          <p class="a5 pixel-sm" style="margin-top:12px; color:var(--faded);">[insert meme here]</p>
+        </div>
+        <div class="page-num">p. 10</div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="10">
+      <div class="slide-inner">
+        <div class="a1 chapter-num">Useless Notes &mdash; The Auth Arc</div>
+        <h2 class="a2">The Firebase Saga</h2>
+        <hr class="a2">
+        <p class="a3" style="margin-top:16px;">The authentication arc&mdash;a loop of ambition, frustration, and eventual wisdom.</p>
+        <div class="a4 workflow-typed" style="margin-top:20px;">
+          <div><span class="step-num">01.</span> Wanted authentication. Real user accounts. <span class="strikethrough">Proper</span> infrastructure.</div>
+          <div style="padding-left:28px;color:var(--faded);">&darr;</div>
+          <div><span class="step-num">02.</span> "AI is still not at that point where you can fully build an app by yourself." <span class="pixel-sm" style="color:var(--red);">&larr; probably just an excuse</span></div>
+          <div style="padding-left:28px;color:var(--faded);">&darr;</div>
+          <div><span class="step-num">03.</span> Actually implemented Firebase auth. Worked on other projects. Useless Notes <span class="highlight">fought back</span>. Hard.</div>
+          <div style="padding-left:28px;color:var(--faded);">&darr;</div>
+          <div><span class="step-num">04.</span> Got it working. <span class="highlight">Then removed it.</span> Because it wasn't needed.</div>
+          <div style="padding-left:28px;color:var(--faded);">&circlearrowleft; the point was always to learn, experiment, and play</div>
+        </div>
+        <div class="a5 quote-block" style="margin-top:24px;">
+          <p>"Sometimes the best feature is the one you delete."</p>
+          <div class="attr">&mdash; The Firebase arc, in one sentence</div>
+        </div>
+        <div class="page-num">p. 11</div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="11">
+      <div class="slide-inner">
+        <div class="a1 chapter-num">Useless Notes &mdash; What's Next</div>
+        <h2 class="a2"><span class="strikethrough">Roadmap</span></h2>
+        <div class="a2 pixel-lg">Still playing.</div>
+        <hr class="a2">
+        <p class="a3" style="margin-top:16px; max-width:520px;">The app went live on the App Store. Not because it was
+          meant to solve anyone's problems&mdash;but because <span class="highlight">shipping is part of
+            learning</span>.</p>
+        <div class="a4" style="margin-top:24px;">
+          <span class="tag-pixel">Bomb drop interactions</span><span class="tag-pixel">New card animations</span><span
+            class="tag-pixel">More experiments</span>
+        </div>
+        <p class="a5 pixel-sm" style="margin-top:24px; color:var(--faded);">[play demo video here]</p>
+        <div class="page-num">p. 12</div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="12">
+      <div class="slide-inner">
+        <div class="a1 chapter-num">New Chapter</div>
+        <h2 class="a2">The Eclectic Portfolio</h2>
+        <hr class="a2">
+        <p class="a3" style="margin-top:16px; max-width:540px;">The goal: a website displaying someone who has <span
+            class="strikethrough">expertise</span> <span class="correction">no idea what they're doing</span>. No rules.
+          Combine elements that shouldn't be paired. Break the design system on purpose.</p>
+        <div class="two-col a4" style="margin-top:28px;">
+          <div>
+            <div
+              style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; margin-bottom:12px;">
+              The $40 Token Workflow</div>
+            <div class="workflow-typed" style="margin:0;">
+              <div><span class="step-num">01.</span> Claude Chat <span class="arrow">&rarr;</span> component</div>
+              <div><span class="step-num">02.</span> Copy to Figma Make</div>
+              <div><span class="step-num">03.</span> Figma Make <span class="arrow">&rarr;</span> Figma draft</div>
+              <div><span class="step-num">04.</span> Cursor + Claude Code</div>
+              <div><span class="step-num">05.</span> Cursor Design Mode</div>
+              <div><span class="step-num">06.</span> Antigravity + Claude</div>
+              <div><span class="step-num">07.</span> Gemini for planning</div>
+            </div>
+          </div>
+          <div>
+            <div
+              style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; margin-bottom:12px;">
+              Tools Used</div>
+            <div style="margin-top:8px;">
+              <span class="tag-formal">Claude Chat</span><span class="tag-pixel">Claude Code</span><span
+                class="tag-formal">Cursor</span><span class="tag-pixel">Figma Make</span><span
+                class="tag-formal">Antigravity</span><span class="tag-pixel">Gemini</span>
+            </div>
+            <div class="pixel-quote" style="margin-top:20px;">i didn't learn anything<br>specific, but i learned<br>how
+              to squeeze every<br>token out of $40.</div>
+          </div>
+        </div>
+        <div class="page-num">p. 13</div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="13">
+      <div class="slide-inner">
+        <div class="a1 chapter-num">A Warning</div>
+        <h2 class="a2"><span class="strikethrough">AI Will Save Us All</span></h2>
+        <div class="a2 pixel-lg" style="margin-top:4px;">Don't let creativity atrophy.</div>
+        <hr class="a2">
+        <div class="two-col a3" style="margin-top:20px;">
+          <div>
+            <p>Remember calculators? The moment we started using them, we forgot how to do basic math. <span class="highlight">2 + 2</span> suddenly needed a screen.</p>
+            <p style="margin-top:14px;">AI is the same risk for creativity. It's a tool&mdash;an incredible one. But if we stop thinking, stop struggling, stop doing the hard parts ourselves, the muscle dies.</p>
+            <p style="margin-top:14px;">Use AI to <span class="highlight">amplify</span>, not to replace. Let it help you build faster&mdash;but never let it build <em>for</em> you.</p>
+          </div>
+          <div>
+            <div class="disaster-zone" style="margin-top:0;">
+              <p style="font-weight:700;">CREATIVE ATROPHY</p>
+              <p style="margin-top:10px;">The slow death of a skill you stopped practicing because a machine did it better.</p>
+            </div>
+            <div class="pixel-quote" style="margin-top:20px;">we didn't forget math<br>because we're dumb.<br>we forgot because<br>we stopped practicing.<span class="blink">_</span></div>
+          </div>
+        </div>
+        <div class="page-num">p. 14</div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="14">
+      <div class="slide-inner">
+        <div class="title-block" style="margin-top:15vh;">
+          <div class="a1 chapter-num">Closing Statement</div>
+          <h1 class="a2" style="margin-top:12px;">The Inner Child<br>Never Left.</h1>
+          <hr class="a3">
+          <p class="a3" style="max-width:500px; margin-top:16px;">From aggressive black circles in kindergarten to
+            shipping an app on the App Store&mdash;the thread was always the same: an unfiltered need to make things.
+          </p>
+          <div class="a4 pixel-quote" style="margin-top:32px; max-width:460px;">the goal was never to build<br>something
+            useful.<br><br><span class="pop-line">it was to remember how to play.</span><span class="blink">_</span></div>
+          <div class="a5" style="margin-top:40px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--ink);"></div>
+          </div>
+        </div>
+        <div class="page-num">p. 15</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="nav">
+    <button onclick="navigate(-1)">&larr; PREV</button>
+    <div class="counter" id="counter">01/15</div>
+    <button onclick="navigate(1)">NEXT &rarr;</button>
+  </div>
+  <div class="key-hint">&larr; &rarr; to navigate</div>
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    const progressBar = document.getElementById('progressBar');
+    const counter = document.getElementById('counter');
+
+    function goTo(index) {
+      if (index < 0 || index >= total) return;
+      slides[current].classList.remove('active');
+      current = index;
+      slides[current].classList.add('active');
+      progressBar.style.width = ((current / (total - 1)) * 100) + '%';
+      counter.textContent = String(current + 1).padStart(2, '0') + '/' + String(total).padStart(2, '0');
+    }
+    function navigate(dir) { goTo(current + dir); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); navigate(1); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); navigate(-1); }
+      if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+      if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+    });
+
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+    document.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) navigate(diff > 0 ? 1 : -1);
+    });
+  </script>
+</body>
+
+</html>
